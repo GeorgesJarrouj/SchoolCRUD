@@ -1,0 +1,41 @@
+﻿@model SchoolCRUD.Models.Student
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h2>Edit Student</h2>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ClassId">Class</label>
+        <select asp-for="ClassId" class="form-control" asp-items="ViewBag.Classes">
+            <option value="0">-- Select Class --</option>
+        </select>
+        <span asp-validation-for="ClassId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Subjects</label>
+        @foreach (var sub in ViewBag.Subjects)
+        {
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" name="selectedSubjects" value="@sub.Value" @(sub.Selected ? "checked" : "") />
+                <label class="form-check-label">@sub.Text</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

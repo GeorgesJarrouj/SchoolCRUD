@@ -1,0 +1,38 @@
+﻿@model IEnumerable<SchoolCRUD.Models.School>
+
+@{
+    ViewData["Title"] = "Schools";
+}
+
+<h1>Schools</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Create New School</a>
+</p>
+
+<table class="table table-bordered table-striped" style="width:100%">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>School Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var school in Model)
+        {
+            <tr>
+                <td>@school.Id</td>
+                <td>@school.Name</td>
+                <td>
+                    <a asp-controller="School" asp-action="Edit" asp-route-id="@school.Id"
+                    class="btn btn-primary mx-2 "><i class="bg-info bi-pencil-square"></i>Edit</a>
+
+                    <a asp-controller="School" asp-action="Delete" asp-route-id="@school.Id"
+                   class="btn btn-primary mx-2 "><i class="bg-info bi-pencil-square"></i>Delete</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
